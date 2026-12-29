@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Add Task – TaskFlow{% endblock %}
+{% block page_title %}Add Task{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Create New Task</h1>
+    <p class="page-subtitle">Add details, assign priority, and set a clear deadline.</p>
+  </div>
+  <a href="{{ url_for('tasks') }}" class="btn btn-secondary">&larr; Back to Tasks</a>
+</div>
+
+<div class="card" style="max-width:760px;">
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('add_task') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="title">Task Title <span class="required-mark">*</span></label>
+          <input type="text" id="title" name="title" class="form-control" value="{{ form_data.title }}" maxlength="120" placeholder="e.g., Complete Flask authentication module" required autofocus>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" class="form-control" maxlength="2000" placeholder="Describe what needs to be done, notes, or key steps...">{{ form_data.description }}</textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <input type="text" id="category" name="category" class="form-control" list="categorySuggestions" value="{{ form_data.category }}" maxlength="50" placeholder="Work, Personal, Study...">
+          <datalist id="categorySuggestions">
+            {% for c in default_categories %}
+              <option value="{{ c }}"></option>
+            {% endfor %}
+            {% for c in user_categories %}
+              {% if c not in default_categories %}
+                <option value="{{ c }}"></option>
+              {% endif %}
+            {% endfor %}
+          </datalist>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority <span class="required-mark">*</span></label>
+          <select id="priority" name="priority" class="form-control">
+            {% for p in priorities %}
+              <option value="{{ p }}" {% if form_data.priority == p %}selected{% endif %}>{{ p }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status <span class="required-mark">*</span></label>
+          <select id="status" name="status" class="form-control">
+            {% for s in statuses %}
+              <option value="{{ s }}" {% if form_data.status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="start_date">Start Date <span class="text-muted">(optional)</span></label>
+          <input type="date" id="start_date" name="start_date" class="form-control" value="{{ form_data.start_date or '' }}">
+        </div>
+
+        <div class="form-group full-width">
+          <label for="due_date">Due Date <span class="required-mark">*</span></label>
+          <input type="date" id="due_date" name="due_date" class="form-control" value="{{ form_data.due_date }}" required>
+          <span class="form-hint">Tasks not marked Completed past this date appear in Overdue reminders.</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ url_for('tasks') }}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Create Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

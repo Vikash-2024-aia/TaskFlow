@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Create Account – TaskFlow{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+  <aside class="auth-brand-panel">
+    <a href="{{ url_for('index') }}" class="brand-logo">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="TaskFlow logo">
+      <span>TaskFlow</span>
+    </a>
+
+    <div class="auth-brand-copy">
+      <h1>Start organizing smarter today.</h1>
+      <p>Create your free TaskFlow account in seconds and take control of your projects, studies, and daily goals.</p>
+      <div class="auth-bullets">
+        <div class="auth-bullet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Create unlimited categorized tasks with priorities</span>
+        </div>
+        <div class="auth-bullet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Visual completion bar & dashboard analytics</span>
+        </div>
+        <div class="auth-bullet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Passwords safely hashed using Werkzeug</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="small" style="opacity:0.75;">TaskFlow – Smart Task Management System</span>
+  </aside>
+
+  <main class="auth-form-panel">
+    <div class="auth-card">
+      <div class="auth-top-bar">
+        <a href="{{ url_for('index') }}" class="small fw-600">&larr; Back to home</a>
+        <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+
+      <div class="auth-header">
+        <h2>Create your account</h2>
+        <p>Join TaskFlow and organize your work effortlessly.</p>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+              <span>{{ message }}</span>
+              <button type="button" class="alert-close" aria-label="Dismiss">&times;</button>
+            </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('register') }}" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="stack-lg" style="gap:0.95rem;">
+          <div class="form-group">
+            <label for="username">Full Name / Username <span class="required-mark">*</span></label>
+            <input type="text" id="username" name="username" class="form-control" value="{{ form_data.username }}" placeholder="e.g., Alex Morgan" minlength="2" maxlength="50" autocomplete="name" required autofocus>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span class="required-mark">*</span></label>
+            <input type="email" id="email" name="email" class="form-control" value="{{ form_data.email }}" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password <span class="required-mark">*</span></label>
+            <div class="input-with-toggle">
+              <input type="password" id="password" name="password" class="form-control" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required>
+              <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password">
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="icon-eye-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm_password">Confirm Password <span class="required-mark">*</span></label>
+            <div class="input-with-toggle">
+              <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Re-enter your password" minlength="6" autocomplete="new-password" required>
+              <button type="button" class="password-toggle" data-toggle-password="confirm_password" aria-label="Show password">
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="icon-eye-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:0.35rem;">
+            Create Account
+          </button>
+        </div>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="{{ url_for('login') }}" class="fw-600">Sign in</a>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}

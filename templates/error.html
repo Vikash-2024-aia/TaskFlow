@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} – {{ title }} | TaskFlow{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="error-page">
+    <div class="error-code">{{ code }}</div>
+    <h1>{{ title }}</h1>
+    <p class="text-muted" style="max-width:440px;">{{ message }}</p>
+    <div class="header-actions" style="margin-top:0.75rem;">
+      {% if current_user %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+        <a href="{{ url_for('tasks') }}" class="btn btn-secondary">View My Tasks</a>
+      {% else %}
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary">Log In</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

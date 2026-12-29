@@ -1,0 +1,8 @@
+# Core backend framework
+Flask>=3.1.0
+
+# Security utilities (password hashing & request helpers)
+Werkzeug>=3.1.0
+
+# Production WSGI server (used when deploying to Render, Railway, etc.)
+gunicorn>=22.0.0
